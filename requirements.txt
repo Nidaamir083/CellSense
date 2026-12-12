@@ -6,3 +6,4 @@ plotly
 streamlit
 google-genai
 pytest
+python-dotenv

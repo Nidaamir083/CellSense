@@ -31,6 +31,7 @@ def flag_anomalies(df, z_threshold=5.0, half=5, fade_span=10,
     soh_res = _neighbour_residual(out["soh"], half)
     volt_res = _neighbour_residual(out["min_voltage"], half)
     temp_res = _neighbour_residual(out["mean_temp_c"], half)
+    out["soh_jump"] = soh_res
     out["soh_dev_z"] = _robust_z(soh_res)
     out["voltage_dev_z"] = _robust_z(volt_res)
     out["temp_dev_z"] = _robust_z(temp_res)
