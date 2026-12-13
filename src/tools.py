@@ -63,5 +63,7 @@ def compare_cells() -> dict:
     flagged = {c: [e["discharge_cycle"] for e in ev] for c, ev in events.items()}
     shared = sorted({c for c in sum(flagged.values(), [])
                      if sum(c in v for v in flagged.values()) > 1})
+    cells_by_cycle = {str(c): [cell for cell in CELLS if c in flagged[cell]] for c in shared}
     return {"summaries": summaries, "flagged_events_by_cell": events,
-            "flagged_cycles": flagged, "cycles_flagged_in_more_than_one_cell": shared}
+            "flagged_cycles": flagged, "cycles_flagged_in_more_than_one_cell": shared,
+            "which_cells_flagged_each_shared_cycle": cells_by_cycle}
