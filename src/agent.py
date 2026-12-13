@@ -30,6 +30,16 @@ Rules:
   a human engineer decides what to do.
 Be concise: a short summary, then evidence, then hypotheses, then the review list."""
 
+def _api_key():
+    key = os.getenv("GEMINI_API_KEY")
+    if key:
+        return key
+    try:
+        import streamlit as st
+        return st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+
 
 def _call_model(client, model, question):
     config = types.GenerateContentConfig(
@@ -75,7 +85,7 @@ def offline_report(cell_id):
 def investigate(question, cell_id="B0005", attempts=4):
     """Ask the agent. Retries when the AI service is busy; if it stays
     unavailable, returns a report computed directly from the tools."""
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    client = genai.Client(api_key=_api_key())
     models = [m for m in (MODEL, FALLBACK_MODEL) if m]
     for model in models:
         for attempt in range(attempts):
