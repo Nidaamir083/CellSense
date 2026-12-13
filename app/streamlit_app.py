@@ -33,9 +33,9 @@ st.markdown(
        color:#3DE0A0; font-size:.8rem; margin:12px 8px 0 0;}
 .pill.o {border-color:#F5A623; color:#F5A623;}
 .pill.b {border-color:#4FC3F7; color:#4FC3F7;}
-.card {background:#10243A; border-radius:14px; padding:14px 18px; border-top:4px solid var(--c);}
+.card {background:#10243A; border-radius:14px; padding:14px 18px; border-top:4px solid var(--c); min-height:140px;}
 .card .label {color:#8DA2BB; font-size:.74rem; text-transform:uppercase; letter-spacing:.08em;}
-.card .value {color:var(--c); font-size:2rem; font-weight:700; line-height:1.25;}
+.card .value {color:var(--c); font-size:1.7rem; font-weight:700; line-height:1.25; white-space:nowrap;}
 .card .note {color:#8DA2BB; font-size:.78rem;}
 .badge {display:inline-block; padding:5px 14px; border-radius:999px; font-weight:600;
         font-size:.85rem; background:var(--c); color:#0A1628;}
@@ -138,15 +138,21 @@ with tab_health:
                         line=dict(color=MINT, width=3))
         fig.add_hline(y=EOL_SOH, line_dash="dash", line_color=ORANGE,
                       annotation_text="70% threshold", annotation_font_color=ORANGE)
-        flagged = df[df["anomaly"]]
-        up = flagged[flagged["soh_jump"] > 0]
-        down = flagged[flagged["soh_jump"] <= 0]
+                flagged = df[df["anomaly"]]
+        cap = flagged[flagged["flag_capacity"]]
+        up = cap[cap["soh_jump"] > 0]
+        down = cap[cap["soh_jump"] <= 0]
+        other = flagged[~flagged["flag_capacity"]]
         fig.add_scatter(x=up["discharge_no"], y=up["soh"], mode="markers",
                         marker=dict(size=13, color=ORANGE, line=dict(width=2, color="#FFFFFF")),
                         name="flagged: capacity recovery")
         fig.add_scatter(x=down["discharge_no"], y=down["soh"], mode="markers",
                         marker=dict(size=13, color=RED, line=dict(width=2, color="#FFFFFF")),
                         name="flagged: capacity loss")
+        fig.add_scatter(x=other["discharge_no"], y=other["soh"], mode="markers",
+                        marker=dict(size=12, color=BLUE, symbol="diamond",
+                                    line=dict(width=2, color="#FFFFFF")),
+                        name="flagged: voltage or temperature only")
         fig.update_layout(xaxis_title="Discharge cycle", yaxis_title="SOH",
                           yaxis=dict(range=[0.5, 1.03]))
         st.plotly_chart(style_fig(fig), width="stretch", theme=None)

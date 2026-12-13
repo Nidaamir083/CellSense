@@ -45,7 +45,9 @@ def find_anomalies(cell_id: str) -> dict:
             "flag_types": kinds,
             "soh_percent": round(float(row["soh"]) * 100, 1),
             "soh_jump_percent_vs_neighbours": round(jump, 1),
-            "direction": "recovery (capacity up)" if jump > 0 else "loss (capacity down)",
+            "capacity_direction": (
+                ("recovery (capacity up)" if jump > 0 else "loss (capacity down)")
+                if "capacity" in kinds else "not a capacity flag"),
         })
     return {"cell": cell_id, "flagged_count": len(events), "events": events}
 

@@ -73,7 +73,7 @@ def offline_report(cell_id):
     ]
     for e in a["events"]:
         lines.append(f"  - cycle {e['discharge_cycle']}: {', '.join(e['flag_types'])}, "
-                     f"{e['direction']}, {e['soh_jump_percent_vs_neighbours']}% vs neighbours")
+                     f"{e['capacity_direction']}, {e['soh_jump_percent_vs_neighbours']}% vs neighbours")
     shared_here = [e["discharge_cycle"] for e in a["events"] if e["discharge_cycle"] in shared]
     if shared_here:
         lines.append(f"- Cycles {shared_here} are also flagged in other cells, which suggests "
