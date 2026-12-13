@@ -138,7 +138,7 @@ with tab_health:
                         line=dict(color=MINT, width=3))
         fig.add_hline(y=EOL_SOH, line_dash="dash", line_color=ORANGE,
                       annotation_text="70% threshold", annotation_font_color=ORANGE)
-                flagged = df[df["anomaly"]]
+        flagged = df[df["anomaly"]]
         cap = flagged[flagged["flag_capacity"]]
         up = cap[cap["soh_jump"] > 0]
         down = cap[cap["soh_jump"] <= 0]
